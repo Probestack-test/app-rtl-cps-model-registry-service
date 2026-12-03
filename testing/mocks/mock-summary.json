@@ -1,0 +1,7 @@
+{
+  "artifactId" : "model-registry-service",
+  "status" : "CREATED",
+  "message" : "Mock collection generated",
+  "endpointCount" : 9,
+  "generatedAt" : "2026-12-03T14:51:48.031049288Z"
+}
