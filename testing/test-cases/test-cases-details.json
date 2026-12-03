@@ -1,0 +1,496 @@
+{
+  "artifactId" : "model-registry-service",
+  "generatedAt" : "2026-12-03T14:51:48.624050852Z",
+  "testCaseCount" : 35,
+  "testCases" : [ {
+    "category" : "Positive",
+    "name" : "[POSITIVE] GET /models",
+    "description" : "Happy path: valid request should return 200",
+    "request" : {
+      "method" : "GET",
+      "url" : "{{baseUrl}}/models",
+      "path" : [ "models" ],
+      "headers" : { },
+      "body" : null
+    },
+    "assertions" : [ "pm.test(\"Status code is 200\", function() { if(pm.response.code !== 200) throw new Error(\"Expected 200 but got \" + pm.response.code); });" ]
+  }, {
+    "category" : "Positive",
+    "name" : "[POSITIVE] POST /models",
+    "description" : "Happy path: valid request should return 201",
+    "request" : {
+      "method" : "POST",
+      "url" : "{{baseUrl}}/models",
+      "path" : [ "models" ],
+      "headers" : {
+        "Content-Type" : "application/json"
+      },
+      "body" : {
+        "name" : "product-recommender",
+        "description" : "Personalized product recommendations using collaborative filtering.",
+        "framework" : "PYTORCH",
+        "team" : "recommendations-team",
+        "metadata" : {
+          "inputSchema" : "user_id, recent_views, purchase_history",
+          "outputSchema" : "product_ids, scores"
+        }
+      }
+    },
+    "assertions" : [ "pm.test(\"Status code is 201\", function() { if(pm.response.code !== 201) throw new Error(\"Expected 201 but got \" + pm.response.code); });" ]
+  }, {
+    "category" : "Positive",
+    "name" : "[POSITIVE] GET /models/{modelId}",
+    "description" : "Happy path: valid request should return 200",
+    "request" : {
+      "method" : "GET",
+      "url" : "{{baseUrl}}/models/{modelId}",
+      "path" : [ "models", "{modelId}" ],
+      "headers" : { },
+      "body" : null
+    },
+    "assertions" : [ "pm.test(\"Status code is 200\", function() { if(pm.response.code !== 200) throw new Error(\"Expected 200 but got \" + pm.response.code); });" ]
+  }, {
+    "category" : "Positive",
+    "name" : "[POSITIVE] DELETE /models/{modelId}",
+    "description" : "Happy path: valid request should return 204",
+    "request" : {
+      "method" : "DELETE",
+      "url" : "{{baseUrl}}/models/{modelId}",
+      "path" : [ "models", "{modelId}" ],
+      "headers" : { },
+      "body" : null
+    },
+    "assertions" : [ "pm.test(\"Status code is 204\", function() { if(pm.response.code !== 204) throw new Error(\"Expected 204 but got \" + pm.response.code); });" ]
+  }, {
+    "category" : "Positive",
+    "name" : "[POSITIVE] GET /models/{modelId}/versions",
+    "description" : "Happy path: valid request should return 200",
+    "request" : {
+      "method" : "GET",
+      "url" : "{{baseUrl}}/models/{modelId}/versions",
+      "path" : [ "models", "{modelId}", "versions" ],
+      "headers" : { },
+      "body" : null
+    },
+    "assertions" : [ "pm.test(\"Status code is 200\", function() { if(pm.response.code !== 200) throw new Error(\"Expected 200 but got \" + pm.response.code); });" ]
+  }, {
+    "category" : "Positive",
+    "name" : "[POSITIVE] POST /models/{modelId}/versions",
+    "description" : "Happy path: valid request should return 201",
+    "request" : {
+      "method" : "POST",
+      "url" : "{{baseUrl}}/models/{modelId}/versions",
+      "path" : [ "models", "{modelId}", "versions" ],
+      "headers" : {
+        "Content-Type" : "application/json"
+      },
+      "body" : {
+        "versionTag" : "v2.5.0",
+        "artifactUri" : "s3://ml-models/product-recommender/v2.5.0/",
+        "trainingMetrics" : {
+          "accuracy" : 0.92,
+          "precision" : 0.88,
+          "recall" : 0.91
+        },
+        "trainingDataVersion" : "training-data-2026-11",
+        "gitCommitSha" : "a1b2c3d4e5f6"
+      }
+    },
+    "assertions" : [ "pm.test(\"Status code is 201\", function() { if(pm.response.code !== 201) throw new Error(\"Expected 201 but got \" + pm.response.code); });" ]
+  }, {
+    "category" : "Positive",
+    "name" : "[POSITIVE] GET /models/{modelId}/versions/{versionTag}",
+    "description" : "Happy path: valid request should return 200",
+    "request" : {
+      "method" : "GET",
+      "url" : "{{baseUrl}}/models/{modelId}/versions/{versionTag}",
+      "path" : [ "models", "{modelId}", "versions", "{versionTag}" ],
+      "headers" : { },
+      "body" : null
+    },
+    "assertions" : [ "pm.test(\"Status code is 200\", function() { if(pm.response.code !== 200) throw new Error(\"Expected 200 but got \" + pm.response.code); });" ]
+  }, {
+    "category" : "Positive",
+    "name" : "[POSITIVE] POST /models/{modelId}/versions/{versionTag}/promote",
+    "description" : "Happy path: valid request should return 200",
+    "request" : {
+      "method" : "POST",
+      "url" : "{{baseUrl}}/models/{modelId}/versions/{versionTag}/promote",
+      "path" : [ "models", "{modelId}", "versions", "{versionTag}", "promote" ],
+      "headers" : { },
+      "body" : null
+    },
+    "assertions" : [ "pm.test(\"Status code is 200\", function() { if(pm.response.code !== 200) throw new Error(\"Expected 200 but got \" + pm.response.code); });" ]
+  }, {
+    "category" : "Positive",
+    "name" : "[POSITIVE] GET /health",
+    "description" : "Happy path: valid request should return 200",
+    "request" : {
+      "method" : "GET",
+      "url" : "{{baseUrl}}/health",
+      "path" : [ "health" ],
+      "headers" : { },
+      "body" : null
+    },
+    "assertions" : [ "pm.test(\"Status code is 200\", function() { if(pm.response.code !== 200) throw new Error(\"Expected 200 but got \" + pm.response.code); });" ]
+  }, {
+    "category" : "Negative",
+    "name" : "[NEGATIVE] GET /models",
+    "description" : "Invalid type for parameter framework (expected string)",
+    "request" : {
+      "method" : "GET",
+      "url" : "{{baseUrl}}/models",
+      "path" : [ "models" ],
+      "headers" : { },
+      "body" : null
+    },
+    "assertions" : [ "pm.test(\"Status code is 400\", function() { if(pm.response.code !== 400) throw new Error(\"Expected 400 but got \" + pm.response.code); });" ]
+  }, {
+    "category" : "Negative",
+    "name" : "[NEGATIVE] POST /models",
+    "description" : "Empty request body sent",
+    "request" : {
+      "method" : "POST",
+      "url" : "{{baseUrl}}/models",
+      "path" : [ "models" ],
+      "headers" : { },
+      "body" : null
+    },
+    "assertions" : [ "pm.test(\"Status code is 400\", function() { if(pm.response.code !== 400) throw new Error(\"Expected 400 but got \" + pm.response.code); });" ]
+  }, {
+    "category" : "Negative",
+    "name" : "[NEGATIVE] GET /models/{modelId}",
+    "description" : "Missing required path parameter: modelId",
+    "request" : {
+      "method" : "GET",
+      "url" : "{{baseUrl}}/models/{modelId}",
+      "path" : [ "models", "{modelId}" ],
+      "headers" : { },
+      "body" : null
+    },
+    "assertions" : [ "pm.test(\"Status code is 400\", function() { if(pm.response.code !== 400) throw new Error(\"Expected 400 but got \" + pm.response.code); });" ]
+  }, {
+    "category" : "Negative",
+    "name" : "[NEGATIVE] GET /models/{modelId}",
+    "description" : "Invalid type for parameter modelId (expected string)",
+    "request" : {
+      "method" : "GET",
+      "url" : "{{baseUrl}}/models/{modelId}",
+      "path" : [ "models", "{modelId}" ],
+      "headers" : { },
+      "body" : null
+    },
+    "assertions" : [ "pm.test(\"Status code is 400\", function() { if(pm.response.code !== 400) throw new Error(\"Expected 400 but got \" + pm.response.code); });" ]
+  }, {
+    "category" : "Negative",
+    "name" : "[NEGATIVE] DELETE /models/{modelId}",
+    "description" : "Missing required path parameter: modelId",
+    "request" : {
+      "method" : "DELETE",
+      "url" : "{{baseUrl}}/models/{modelId}",
+      "path" : [ "models", "{modelId}" ],
+      "headers" : { },
+      "body" : null
+    },
+    "assertions" : [ "pm.test(\"Status code is 400\", function() { if(pm.response.code !== 400) throw new Error(\"Expected 400 but got \" + pm.response.code); });" ]
+  }, {
+    "category" : "Negative",
+    "name" : "[NEGATIVE] DELETE /models/{modelId}",
+    "description" : "Invalid type for parameter modelId (expected string)",
+    "request" : {
+      "method" : "DELETE",
+      "url" : "{{baseUrl}}/models/{modelId}",
+      "path" : [ "models", "{modelId}" ],
+      "headers" : { },
+      "body" : null
+    },
+    "assertions" : [ "pm.test(\"Status code is 400\", function() { if(pm.response.code !== 400) throw new Error(\"Expected 400 but got \" + pm.response.code); });" ]
+  }, {
+    "category" : "Negative",
+    "name" : "[NEGATIVE] GET /models/{modelId}/versions",
+    "description" : "Missing required path parameter: modelId",
+    "request" : {
+      "method" : "GET",
+      "url" : "{{baseUrl}}/models/{modelId}/versions",
+      "path" : [ "models", "{modelId}", "versions" ],
+      "headers" : { },
+      "body" : null
+    },
+    "assertions" : [ "pm.test(\"Status code is 400\", function() { if(pm.response.code !== 400) throw new Error(\"Expected 400 but got \" + pm.response.code); });" ]
+  }, {
+    "category" : "Negative",
+    "name" : "[NEGATIVE] GET /models/{modelId}/versions",
+    "description" : "Invalid type for parameter modelId (expected string)",
+    "request" : {
+      "method" : "GET",
+      "url" : "{{baseUrl}}/models/{modelId}/versions",
+      "path" : [ "models", "{modelId}", "versions" ],
+      "headers" : { },
+      "body" : null
+    },
+    "assertions" : [ "pm.test(\"Status code is 400\", function() { if(pm.response.code !== 400) throw new Error(\"Expected 400 but got \" + pm.response.code); });" ]
+  }, {
+    "category" : "Negative",
+    "name" : "[NEGATIVE] POST /models/{modelId}/versions",
+    "description" : "Missing required path parameter: modelId",
+    "request" : {
+      "method" : "POST",
+      "url" : "{{baseUrl}}/models/{modelId}/versions",
+      "path" : [ "models", "{modelId}", "versions" ],
+      "headers" : {
+        "Content-Type" : "application/json"
+      },
+      "body" : {
+        "versionTag" : "v2.5.0",
+        "artifactUri" : "s3://ml-models/product-recommender/v2.5.0/",
+        "trainingMetrics" : {
+          "accuracy" : 0.92,
+          "precision" : 0.88,
+          "recall" : 0.91
+        },
+        "trainingDataVersion" : "training-data-2026-11",
+        "gitCommitSha" : "a1b2c3d4e5f6"
+      }
+    },
+    "assertions" : [ "pm.test(\"Status code is 400\", function() { if(pm.response.code !== 400) throw new Error(\"Expected 400 but got \" + pm.response.code); });" ]
+  }, {
+    "category" : "Negative",
+    "name" : "[NEGATIVE] POST /models/{modelId}/versions",
+    "description" : "Invalid type for parameter modelId (expected string)",
+    "request" : {
+      "method" : "POST",
+      "url" : "{{baseUrl}}/models/{modelId}/versions",
+      "path" : [ "models", "{modelId}", "versions" ],
+      "headers" : {
+        "Content-Type" : "application/json"
+      },
+      "body" : {
+        "versionTag" : "v2.5.0",
+        "artifactUri" : "s3://ml-models/product-recommender/v2.5.0/",
+        "trainingMetrics" : {
+          "accuracy" : 0.92,
+          "precision" : 0.88,
+          "recall" : 0.91
+        },
+        "trainingDataVersion" : "training-data-2026-11",
+        "gitCommitSha" : "a1b2c3d4e5f6"
+      }
+    },
+    "assertions" : [ "pm.test(\"Status code is 400\", function() { if(pm.response.code !== 400) throw new Error(\"Expected 400 but got \" + pm.response.code); });" ]
+  }, {
+    "category" : "Negative",
+    "name" : "[NEGATIVE] POST /models/{modelId}/versions",
+    "description" : "Empty request body sent",
+    "request" : {
+      "method" : "POST",
+      "url" : "{{baseUrl}}/models/{modelId}/versions",
+      "path" : [ "models", "{modelId}", "versions" ],
+      "headers" : { },
+      "body" : null
+    },
+    "assertions" : [ "pm.test(\"Status code is 400\", function() { if(pm.response.code !== 400) throw new Error(\"Expected 400 but got \" + pm.response.code); });" ]
+  }, {
+    "category" : "Negative",
+    "name" : "[NEGATIVE] GET /models/{modelId}/versions/{versionTag}",
+    "description" : "Missing required path parameter: modelId",
+    "request" : {
+      "method" : "GET",
+      "url" : "{{baseUrl}}/models/{modelId}/versions/{versionTag}",
+      "path" : [ "models", "{modelId}", "versions", "{versionTag}" ],
+      "headers" : { },
+      "body" : null
+    },
+    "assertions" : [ "pm.test(\"Status code is 400\", function() { if(pm.response.code !== 400) throw new Error(\"Expected 400 but got \" + pm.response.code); });" ]
+  }, {
+    "category" : "Negative",
+    "name" : "[NEGATIVE] GET /models/{modelId}/versions/{versionTag}",
+    "description" : "Missing required path parameter: versionTag",
+    "request" : {
+      "method" : "GET",
+      "url" : "{{baseUrl}}/models/{modelId}/versions/{versionTag}",
+      "path" : [ "models", "{modelId}", "versions", "{versionTag}" ],
+      "headers" : { },
+      "body" : null
+    },
+    "assertions" : [ "pm.test(\"Status code is 400\", function() { if(pm.response.code !== 400) throw new Error(\"Expected 400 but got \" + pm.response.code); });" ]
+  }, {
+    "category" : "Negative",
+    "name" : "[NEGATIVE] GET /models/{modelId}/versions/{versionTag}",
+    "description" : "Invalid type for parameter modelId (expected string)",
+    "request" : {
+      "method" : "GET",
+      "url" : "{{baseUrl}}/models/{modelId}/versions/{versionTag}",
+      "path" : [ "models", "{modelId}", "versions", "{versionTag}" ],
+      "headers" : { },
+      "body" : null
+    },
+    "assertions" : [ "pm.test(\"Status code is 400\", function() { if(pm.response.code !== 400) throw new Error(\"Expected 400 but got \" + pm.response.code); });" ]
+  }, {
+    "category" : "Negative",
+    "name" : "[NEGATIVE] POST /models/{modelId}/versions/{versionTag}/promote",
+    "description" : "Missing required path parameter: modelId",
+    "request" : {
+      "method" : "POST",
+      "url" : "{{baseUrl}}/models/{modelId}/versions/{versionTag}/promote",
+      "path" : [ "models", "{modelId}", "versions", "{versionTag}", "promote" ],
+      "headers" : { },
+      "body" : null
+    },
+    "assertions" : [ "pm.test(\"Status code is 400\", function() { if(pm.response.code !== 400) throw new Error(\"Expected 400 but got \" + pm.response.code); });" ]
+  }, {
+    "category" : "Negative",
+    "name" : "[NEGATIVE] POST /models/{modelId}/versions/{versionTag}/promote",
+    "description" : "Missing required path parameter: versionTag",
+    "request" : {
+      "method" : "POST",
+      "url" : "{{baseUrl}}/models/{modelId}/versions/{versionTag}/promote",
+      "path" : [ "models", "{modelId}", "versions", "{versionTag}", "promote" ],
+      "headers" : { },
+      "body" : null
+    },
+    "assertions" : [ "pm.test(\"Status code is 400\", function() { if(pm.response.code !== 400) throw new Error(\"Expected 400 but got \" + pm.response.code); });" ]
+  }, {
+    "category" : "Negative",
+    "name" : "[NEGATIVE] POST /models/{modelId}/versions/{versionTag}/promote",
+    "description" : "Invalid type for parameter modelId (expected string)",
+    "request" : {
+      "method" : "POST",
+      "url" : "{{baseUrl}}/models/{modelId}/versions/{versionTag}/promote",
+      "path" : [ "models", "{modelId}", "versions", "{versionTag}", "promote" ],
+      "headers" : { },
+      "body" : null
+    },
+    "assertions" : [ "pm.test(\"Status code is 400\", function() { if(pm.response.code !== 400) throw new Error(\"Expected 400 but got \" + pm.response.code); });" ]
+  }, {
+    "category" : "Performance",
+    "name" : "[PERFORMANCE] GET /models",
+    "description" : "Performance: response time should be < 2000ms",
+    "request" : {
+      "method" : "GET",
+      "url" : "{{baseUrl}}/models",
+      "path" : [ "models" ],
+      "headers" : { },
+      "body" : null
+    },
+    "assertions" : [ "pm.test(\"Response time < 2000 ms\", function() { if(pm.response.responseTime > 2000) throw new Error(\"Response time \" + pm.response.responseTime + \"ms exceeds 2000ms\"); });" ]
+  }, {
+    "category" : "Performance",
+    "name" : "[PERFORMANCE] POST /models",
+    "description" : "Performance: response time should be < 2000ms",
+    "request" : {
+      "method" : "POST",
+      "url" : "{{baseUrl}}/models",
+      "path" : [ "models" ],
+      "headers" : {
+        "Content-Type" : "application/json"
+      },
+      "body" : {
+        "name" : "product-recommender",
+        "description" : "Personalized product recommendations using collaborative filtering.",
+        "framework" : "PYTORCH",
+        "team" : "recommendations-team",
+        "metadata" : {
+          "inputSchema" : "user_id, recent_views, purchase_history",
+          "outputSchema" : "product_ids, scores"
+        }
+      }
+    },
+    "assertions" : [ "pm.test(\"Response time < 2000 ms\", function() { if(pm.response.responseTime > 2000) throw new Error(\"Response time \" + pm.response.responseTime + \"ms exceeds 2000ms\"); });" ]
+  }, {
+    "category" : "Performance",
+    "name" : "[PERFORMANCE] GET /models/{modelId}",
+    "description" : "Performance: response time should be < 2000ms",
+    "request" : {
+      "method" : "GET",
+      "url" : "{{baseUrl}}/models/{modelId}",
+      "path" : [ "models", "{modelId}" ],
+      "headers" : { },
+      "body" : null
+    },
+    "assertions" : [ "pm.test(\"Response time < 2000 ms\", function() { if(pm.response.responseTime > 2000) throw new Error(\"Response time \" + pm.response.responseTime + \"ms exceeds 2000ms\"); });" ]
+  }, {
+    "category" : "Performance",
+    "name" : "[PERFORMANCE] DELETE /models/{modelId}",
+    "description" : "Performance: response time should be < 2000ms",
+    "request" : {
+      "method" : "DELETE",
+      "url" : "{{baseUrl}}/models/{modelId}",
+      "path" : [ "models", "{modelId}" ],
+      "headers" : { },
+      "body" : null
+    },
+    "assertions" : [ "pm.test(\"Response time < 2000 ms\", function() { if(pm.response.responseTime > 2000) throw new Error(\"Response time \" + pm.response.responseTime + \"ms exceeds 2000ms\"); });" ]
+  }, {
+    "category" : "Performance",
+    "name" : "[PERFORMANCE] GET /models/{modelId}/versions",
+    "description" : "Performance: response time should be < 2000ms",
+    "request" : {
+      "method" : "GET",
+      "url" : "{{baseUrl}}/models/{modelId}/versions",
+      "path" : [ "models", "{modelId}", "versions" ],
+      "headers" : { },
+      "body" : null
+    },
+    "assertions" : [ "pm.test(\"Response time < 2000 ms\", function() { if(pm.response.responseTime > 2000) throw new Error(\"Response time \" + pm.response.responseTime + \"ms exceeds 2000ms\"); });" ]
+  }, {
+    "category" : "Performance",
+    "name" : "[PERFORMANCE] POST /models/{modelId}/versions",
+    "description" : "Performance: response time should be < 2000ms",
+    "request" : {
+      "method" : "POST",
+      "url" : "{{baseUrl}}/models/{modelId}/versions",
+      "path" : [ "models", "{modelId}", "versions" ],
+      "headers" : {
+        "Content-Type" : "application/json"
+      },
+      "body" : {
+        "versionTag" : "v2.5.0",
+        "artifactUri" : "s3://ml-models/product-recommender/v2.5.0/",
+        "trainingMetrics" : {
+          "accuracy" : 0.92,
+          "precision" : 0.88,
+          "recall" : 0.91
+        },
+        "trainingDataVersion" : "training-data-2026-11",
+        "gitCommitSha" : "a1b2c3d4e5f6"
+      }
+    },
+    "assertions" : [ "pm.test(\"Response time < 2000 ms\", function() { if(pm.response.responseTime > 2000) throw new Error(\"Response time \" + pm.response.responseTime + \"ms exceeds 2000ms\"); });" ]
+  }, {
+    "category" : "Performance",
+    "name" : "[PERFORMANCE] GET /models/{modelId}/versions/{versionTag}",
+    "description" : "Performance: response time should be < 2000ms",
+    "request" : {
+      "method" : "GET",
+      "url" : "{{baseUrl}}/models/{modelId}/versions/{versionTag}",
+      "path" : [ "models", "{modelId}", "versions", "{versionTag}" ],
+      "headers" : { },
+      "body" : null
+    },
+    "assertions" : [ "pm.test(\"Response time < 2000 ms\", function() { if(pm.response.responseTime > 2000) throw new Error(\"Response time \" + pm.response.responseTime + \"ms exceeds 2000ms\"); });" ]
+  }, {
+    "category" : "Performance",
+    "name" : "[PERFORMANCE] POST /models/{modelId}/versions/{versionTag}/promote",
+    "description" : "Performance: response time should be < 2000ms",
+    "request" : {
+      "method" : "POST",
+      "url" : "{{baseUrl}}/models/{modelId}/versions/{versionTag}/promote",
+      "path" : [ "models", "{modelId}", "versions", "{versionTag}", "promote" ],
+      "headers" : { },
+      "body" : null
+    },
+    "assertions" : [ "pm.test(\"Response time < 2000 ms\", function() { if(pm.response.responseTime > 2000) throw new Error(\"Response time \" + pm.response.responseTime + \"ms exceeds 2000ms\"); });" ]
+  }, {
+    "category" : "Performance",
+    "name" : "[PERFORMANCE] GET /health",
+    "description" : "Performance: response time should be < 2000ms",
+    "request" : {
+      "method" : "GET",
+      "url" : "{{baseUrl}}/health",
+      "path" : [ "health" ],
+      "headers" : { },
+      "body" : null
+    },
+    "assertions" : [ "pm.test(\"Response time < 2000 ms\", function() { if(pm.response.responseTime > 2000) throw new Error(\"Response time \" + pm.response.responseTime + \"ms exceeds 2000ms\"); });" ]
+  } ]
+}
