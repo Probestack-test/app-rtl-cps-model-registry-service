@@ -24,8 +24,9 @@ permissions:
 
 jobs:
   cloud-run:
-    uses: ForgeCrux/pipeline-template/.github/workflows/cloud-run.yaml@main
+    uses: ForgeCrux/pipeline-template/.github/workflows/cloud-run.yaml@fix/cloud-run-docker-context-and-log-type
     with:
+      template_ref: fix/cloud-run-docker-context-and-log-type
       resource_id: ${{ inputs.resource_id || vars.RESOURCE_ID }}
       flow_type: ${{ inputs.flow_type || vars.FLOW_TYPE }}
       flow_change_id: ${{ inputs.flow_change_id }}
