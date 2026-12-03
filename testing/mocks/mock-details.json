@@ -1,0 +1,193 @@
+{
+  "artifactId" : "model-registry-service",
+  "resourceId" : "6b05d1f407a24164ad07037e",
+  "generatedAt" : "2026-12-03T14:51:48.026136065Z",
+  "mock" : {
+    "id" : "988de230-dfd4-4145-9fe8-93777dc78c2c",
+    "microserviceId" : null,
+    "specMetadataId" : "6b118112e5c8b232ab53c837",
+    "apiSpecName" : "Model Registry Service",
+    "name" : "mock-model-registry-service",
+    "mockServiceName" : "mock-model-registry-service",
+    "mockServerUrl" : "https://forgesphere.probestack.io/mock-api/v1/api/mocks/mock-95453cd9",
+    "mockUrl" : "mock-95453cd9",
+    "isPrivate" : false,
+    "delayMs" : 0,
+    "responseLatencyMs" : 0,
+    "requestCount" : 9,
+    "createdAt" : "2026-12-03T14:48:42.900Z",
+    "updatedAt" : "2026-12-03T14:48:44.629Z"
+  },
+  "endpoints" : [ {
+    "id" : "74f9b582-4329-4703-af0f-0270674fed4e",
+    "isActive" : true,
+    "request" : {
+      "method" : "GET",
+      "path" : "/models",
+      "bodySample" : null,
+      "validationMode" : "NONE",
+      "validationSchema" : null,
+      "validateMethod" : true
+    },
+    "response" : {
+      "status" : 200,
+      "headers" : {
+        "Content-Type" : "application/json"
+      },
+      "body" : "{\"content\":[{\"modelId\":\"123e4567-e89b-12d3-a456-426614174000\",\"name\":\"product-recommender\",\"description\":\"Personalized product recommendations using collaborative filtering.\",\"framework\":\"PYTORCH\",\"team\":\"recommendations-team\",\"metadata\":{\"inputSchema\":\"user_id, recent_views\",\"outputSchema\":\"product_ids, scores\"},\"versions\":[{\"versionTag\":\"v2.5.0\",\"modelId\":\"123e4567-e89b-12d3-a456-426614174000\",\"stage\":\"STAGING\",\"artifactUri\":\"s3://ml-models/product-recommender/v2.5.0/\",\"artifactSizeBytes\":524288000,\"trainingMetrics\":{\"accuracy\":0.92,\"precision\":0.88,\"recall\":0.91},\"trainingDataVersion\":\"training-data-2026-11\",\"gitCommitSha\":\"a1b2c3d4e5f6\",\"trafficPercentage\":10,\"createdAt\":\"2026-11-20T14:30:00Z\",\"createdBy\":\"training-pipeline@forgesphere.example.com\",\"promotedAt\":\"2024-01-01T00:00:00Z\",\"promotedBy\":\"ml-lead@forgesphere.example.com\",\"promotionJustification\":\"Passed all offline tests; +8% CTR in A/B test.\"}],\"productionVersion\":\"v2.4.1\",\"totalVersions\":42,\"createdAt\":\"2025-06-15T10:30:00Z\",\"createdBy\":\"ml-engineer@forgesphere.example.com\",\"updatedAt\":\"2024-01-01T00:00:00Z\"}],\"page\":0,\"size\":20,\"totalElements\":87,\"totalPages\":5}",
+      "delayMs" : 0
+    }
+  }, {
+    "id" : "97fccc87-a865-4de5-9c00-89763103bb6f",
+    "isActive" : true,
+    "request" : {
+      "method" : "POST",
+      "path" : "/models",
+      "bodySample" : "{\"name\":\"product-recommender\",\"description\":\"Personalized product recommendations using collaborative filtering.\",\"framework\":\"PYTORCH\",\"team\":\"recommendations-team\",\"metadata\":{\"inputSchema\":\"user_id, recent_views, purchase_history\",\"outputSchema\":\"product_ids, scores\"}}",
+      "validationMode" : "NONE",
+      "validationSchema" : null,
+      "validateMethod" : true
+    },
+    "response" : {
+      "status" : 201,
+      "headers" : {
+        "Content-Type" : "application/json"
+      },
+      "body" : "{\"modelId\":\"123e4567-e89b-12d3-a456-426614174000\",\"name\":\"product-recommender\",\"description\":\"Personalized product recommendations using collaborative filtering.\",\"framework\":\"PYTORCH\",\"team\":\"recommendations-team\",\"metadata\":{\"inputSchema\":\"user_id, recent_views\",\"outputSchema\":\"product_ids, scores\"},\"versions\":[{\"versionTag\":\"v2.5.0\",\"modelId\":\"123e4567-e89b-12d3-a456-426614174000\",\"stage\":\"STAGING\",\"artifactUri\":\"s3://ml-models/product-recommender/v2.5.0/\",\"artifactSizeBytes\":524288000,\"trainingMetrics\":{\"accuracy\":0.92,\"precision\":0.88,\"recall\":0.91},\"trainingDataVersion\":\"training-data-2026-11\",\"gitCommitSha\":\"a1b2c3d4e5f6\",\"trafficPercentage\":10,\"createdAt\":\"2026-11-20T14:30:00Z\",\"createdBy\":\"training-pipeline@forgesphere.example.com\",\"promotedAt\":\"2024-01-01T00:00:00Z\",\"promotedBy\":\"ml-lead@forgesphere.example.com\",\"promotionJustification\":\"Passed all offline tests; +8% CTR in A/B test.\"}],\"productionVersion\":\"v2.4.1\",\"totalVersions\":42,\"createdAt\":\"2025-06-15T10:30:00Z\",\"createdBy\":\"ml-engineer@forgesphere.example.com\",\"updatedAt\":\"2024-01-01T00:00:00Z\"}",
+      "delayMs" : 0
+    }
+  }, {
+    "id" : "16e7e896-ee7f-492f-a5df-11772928f90c",
+    "isActive" : true,
+    "request" : {
+      "method" : "GET",
+      "path" : "/models/{modelId}",
+      "bodySample" : null,
+      "validationMode" : "NONE",
+      "validationSchema" : null,
+      "validateMethod" : true
+    },
+    "response" : {
+      "status" : 200,
+      "headers" : {
+        "Content-Type" : "application/json"
+      },
+      "body" : "{\"modelId\":\"123e4567-e89b-12d3-a456-426614174000\",\"name\":\"product-recommender\",\"description\":\"Personalized product recommendations using collaborative filtering.\",\"framework\":\"PYTORCH\",\"team\":\"recommendations-team\",\"metadata\":{\"inputSchema\":\"user_id, recent_views\",\"outputSchema\":\"product_ids, scores\"},\"versions\":[{\"versionTag\":\"v2.5.0\",\"modelId\":\"123e4567-e89b-12d3-a456-426614174000\",\"stage\":\"STAGING\",\"artifactUri\":\"s3://ml-models/product-recommender/v2.5.0/\",\"artifactSizeBytes\":524288000,\"trainingMetrics\":{\"accuracy\":0.92,\"precision\":0.88,\"recall\":0.91},\"trainingDataVersion\":\"training-data-2026-11\",\"gitCommitSha\":\"a1b2c3d4e5f6\",\"trafficPercentage\":10,\"createdAt\":\"2026-11-20T14:30:00Z\",\"createdBy\":\"training-pipeline@forgesphere.example.com\",\"promotedAt\":\"2024-01-01T00:00:00Z\",\"promotedBy\":\"ml-lead@forgesphere.example.com\",\"promotionJustification\":\"Passed all offline tests; +8% CTR in A/B test.\"}],\"productionVersion\":\"v2.4.1\",\"totalVersions\":42,\"createdAt\":\"2025-06-15T10:30:00Z\",\"createdBy\":\"ml-engineer@forgesphere.example.com\",\"updatedAt\":\"2024-01-01T00:00:00Z\"}",
+      "delayMs" : 0
+    }
+  }, {
+    "id" : "23ccf7ca-00e7-4227-8651-cfb0560f249f",
+    "isActive" : true,
+    "request" : {
+      "method" : "DELETE",
+      "path" : "/models/{modelId}",
+      "bodySample" : null,
+      "validationMode" : "NONE",
+      "validationSchema" : null,
+      "validateMethod" : true
+    },
+    "response" : {
+      "status" : 204,
+      "headers" : {
+        "Content-Type" : "application/json"
+      },
+      "body" : "{}",
+      "delayMs" : 0
+    }
+  }, {
+    "id" : "15c430e4-403b-4e48-ab45-53553a5c9b08",
+    "isActive" : true,
+    "request" : {
+      "method" : "GET",
+      "path" : "/models/{modelId}/versions",
+      "bodySample" : null,
+      "validationMode" : "NONE",
+      "validationSchema" : null,
+      "validateMethod" : true
+    },
+    "response" : {
+      "status" : 200,
+      "headers" : {
+        "Content-Type" : "application/json"
+      },
+      "body" : "{\"content\":[{\"versionTag\":\"v2.5.0\",\"modelId\":\"123e4567-e89b-12d3-a456-426614174000\",\"stage\":\"STAGING\",\"artifactUri\":\"s3://ml-models/product-recommender/v2.5.0/\",\"artifactSizeBytes\":524288000,\"trainingMetrics\":{\"accuracy\":0.92,\"precision\":0.88,\"recall\":0.91},\"trainingDataVersion\":\"training-data-2026-11\",\"gitCommitSha\":\"a1b2c3d4e5f6\",\"trafficPercentage\":10,\"createdAt\":\"2026-11-20T14:30:00Z\",\"createdBy\":\"training-pipeline@forgesphere.example.com\",\"promotedAt\":\"2024-01-01T00:00:00Z\",\"promotedBy\":\"ml-lead@forgesphere.example.com\",\"promotionJustification\":\"Passed all offline tests; +8% CTR in A/B test.\"}],\"page\":0,\"size\":20,\"totalElements\":42,\"totalPages\":3}",
+      "delayMs" : 0
+    }
+  }, {
+    "id" : "2e301e83-8399-4459-b623-d3be93e71603",
+    "isActive" : true,
+    "request" : {
+      "method" : "POST",
+      "path" : "/models/{modelId}/versions",
+      "bodySample" : "{\"versionTag\":\"v2.5.0\",\"artifactUri\":\"s3://ml-models/product-recommender/v2.5.0/\",\"trainingMetrics\":{\"accuracy\":0.92,\"precision\":0.88,\"recall\":0.91},\"trainingDataVersion\":\"training-data-2026-11\",\"gitCommitSha\":\"a1b2c3d4e5f6\"}",
+      "validationMode" : "NONE",
+      "validationSchema" : null,
+      "validateMethod" : true
+    },
+    "response" : {
+      "status" : 201,
+      "headers" : {
+        "Content-Type" : "application/json"
+      },
+      "body" : "{\"versionTag\":\"v2.5.0\",\"modelId\":\"123e4567-e89b-12d3-a456-426614174000\",\"stage\":\"STAGING\",\"artifactUri\":\"s3://ml-models/product-recommender/v2.5.0/\",\"artifactSizeBytes\":524288000,\"trainingMetrics\":{\"accuracy\":0.92,\"precision\":0.88,\"recall\":0.91},\"trainingDataVersion\":\"training-data-2026-11\",\"gitCommitSha\":\"a1b2c3d4e5f6\",\"trafficPercentage\":10,\"createdAt\":\"2026-11-20T14:30:00Z\",\"createdBy\":\"training-pipeline@forgesphere.example.com\",\"promotedAt\":\"2024-01-01T00:00:00Z\",\"promotedBy\":\"ml-lead@forgesphere.example.com\",\"promotionJustification\":\"Passed all offline tests; +8% CTR in A/B test.\"}",
+      "delayMs" : 0
+    }
+  }, {
+    "id" : "608319aa-ce6c-4a42-aa38-9b0905b38600",
+    "isActive" : true,
+    "request" : {
+      "method" : "GET",
+      "path" : "/models/{modelId}/versions/{versionTag}",
+      "bodySample" : null,
+      "validationMode" : "NONE",
+      "validationSchema" : null,
+      "validateMethod" : true
+    },
+    "response" : {
+      "status" : 200,
+      "headers" : {
+        "Content-Type" : "application/json"
+      },
+      "body" : "{\"versionTag\":\"v2.5.0\",\"modelId\":\"123e4567-e89b-12d3-a456-426614174000\",\"stage\":\"STAGING\",\"artifactUri\":\"s3://ml-models/product-recommender/v2.5.0/\",\"artifactSizeBytes\":524288000,\"trainingMetrics\":{\"accuracy\":0.92,\"precision\":0.88,\"recall\":0.91},\"trainingDataVersion\":\"training-data-2026-11\",\"gitCommitSha\":\"a1b2c3d4e5f6\",\"trafficPercentage\":10,\"createdAt\":\"2026-11-20T14:30:00Z\",\"createdBy\":\"training-pipeline@forgesphere.example.com\",\"promotedAt\":\"2024-01-01T00:00:00Z\",\"promotedBy\":\"ml-lead@forgesphere.example.com\",\"promotionJustification\":\"Passed all offline tests; +8% CTR in A/B test.\"}",
+      "delayMs" : 0
+    }
+  }, {
+    "id" : "55dbdaeb-a245-4ebf-a008-dcb66e66f686",
+    "isActive" : true,
+    "request" : {
+      "method" : "POST",
+      "path" : "/models/{modelId}/versions/{versionTag}/promote",
+      "bodySample" : "{\"justification\":\"v2.5.0 passed all offline tests, A/B test showed +8% CTR, and shadow deployment ran 48h without issues.\",\"approvedBy\":\"ml-lead@forgesphere.example.com\",\"trafficPercentage\":10,\"monitoringWindowMinutes\":1440}",
+      "validationMode" : "NONE",
+      "validationSchema" : null,
+      "validateMethod" : true
+    },
+    "response" : {
+      "status" : 200,
+      "headers" : {
+        "Content-Type" : "application/json"
+      },
+      "body" : "{\"versionTag\":\"v2.5.0\",\"modelId\":\"123e4567-e89b-12d3-a456-426614174000\",\"stage\":\"STAGING\",\"artifactUri\":\"s3://ml-models/product-recommender/v2.5.0/\",\"artifactSizeBytes\":524288000,\"trainingMetrics\":{\"accuracy\":0.92,\"precision\":0.88,\"recall\":0.91},\"trainingDataVersion\":\"training-data-2026-11\",\"gitCommitSha\":\"a1b2c3d4e5f6\",\"trafficPercentage\":10,\"createdAt\":\"2026-11-20T14:30:00Z\",\"createdBy\":\"training-pipeline@forgesphere.example.com\",\"promotedAt\":\"2024-01-01T00:00:00Z\",\"promotedBy\":\"ml-lead@forgesphere.example.com\",\"promotionJustification\":\"Passed all offline tests; +8% CTR in A/B test.\"}",
+      "delayMs" : 0
+    }
+  }, {
+    "id" : "03216c73-cbef-4a60-99c4-ea7cc1314e9e",
+    "isActive" : true,
+    "request" : {
+      "method" : "GET",
+      "path" : "/health",
+      "bodySample" : null,
+      "validationMode" : "NONE",
+      "validationSchema" : null,
+      "validateMethod" : true
+    },
+    "response" : {
+      "status" : 200,
+      "headers" : {
+        "Content-Type" : "application/json"
+      },
+      "body" : "{\"status\":\"UP\",\"version\":\"1.0.0\",\"timestamp\":\"2026-12-03T10:30:00Z\"}",
+      "delayMs" : 0
+    }
+  } ]
+}
